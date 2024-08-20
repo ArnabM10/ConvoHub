@@ -1,16 +1,27 @@
 import express from "express";
 import dotenv from "dotenv";
+import authRoutes from "./routes/auth.routes.js";
+import connectToMongoDB from "./db/connectToMongoDB.js";
 
-
-dotenv.config();
+const PORT = process.env.PORT || 5000;
 const app = express();
 
-const PORT = process.env.PORT || 5000
+dotenv.config();
 
-app.get("/", (req, res) => {
-    // root route http://localhost:500/
-    res.send("Hello World !!");
-});
+app.use(express.json()); // to  parse incoming requests with JSON payloads(from req.body)
+app.use("/api/auth", authRoutes);
 
+// app.get("/", (req, res) => {
+//   // root route http://localhost:500/
+//   res.send("Hello World !!");
+// });
 
-app.listen(PORT, () => console.log(`Server Running on port ${PORT}`));
+connectToMongoDB()
+  .then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+      console.log(`⚙️ Server is running at port : ${process.env.PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.log("MONGO db connection failed !!! ", error);
+  });
