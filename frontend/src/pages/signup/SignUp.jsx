@@ -19,7 +19,20 @@ const SignUp = () => {
             </label>
             <input
               type="text"
-              placeholder="Enter Full Name"
+              placeholder="John Doe"
+              className="w-full input input-bordered h-10"
+            />
+          </div>
+
+          <div>
+            <label className="label p-2">
+              <span className="text-base label-text text-gray-50">
+                Username
+              </span>
+            </label>
+            <input
+              type="text"
+              placeholder="johndoe"
               className="w-full input input-bordered h-10"
             />
           </div>
