@@ -116,9 +116,9 @@ const SignUp = () => {
           <div>
             <button
               type="submit"
-              className="btn btn-block btn-sm mt-2 text-gray-50 hover: bg-amber-500"
+              className="btn btn-block btn-sm mt-2 text-gray-50 hover: bg-amber-500" disabled = {loading}
             >
-              Sign Up
+              {loading ? <span className="loading loading-spinner"></span> :  "Sign Up"}
             </button>
           </div>
         </form>
