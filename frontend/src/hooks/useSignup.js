@@ -1,8 +1,11 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useAuthContext } from "../context/AuthContext";
 
 const useSignup = () => {
   const [loading, setLoading] = useState(false);
+
+  const {setAuthUser} = useAuthContext()
 
   const signup = async ({
     fullName,
@@ -36,6 +39,16 @@ const useSignup = () => {
 
       const data = await res.json();
 
+      if (data.error) {
+        throw new Error(data.error)
+      }
+      //  localstorage
+      localStorage.setItem("convo-hub-user", JSON.stringify(data))
+      
+      // context
+      setAuthUser(data);
+
+      
       if (!res.ok) {
         // Handle server errors (like validation errors, etc.)
         toast.error(data.message || "Signup failed");
