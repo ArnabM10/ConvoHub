@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   return (
@@ -32,9 +33,9 @@ const Login = () => {
             />
           </div>
 
-          <a href="#" className='text-gray-50 text-sm hover:underline hover:text-amber-500'>
+          <Link to="/signup" className='text-gray-50 text-sm hover:underline hover:text-amber-500'>
             {"Don't"} have an account?
-          </a>
+          </Link>
 
 
           <div>
