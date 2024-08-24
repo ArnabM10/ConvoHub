@@ -1,19 +1,29 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Messages from "./Messages";
 import MessageInput from "./MessageInput";
 import { TiMessages } from "react-icons/ti";
+import useConversation from "../../zustand/useConversation";
 
 const MessageContainer = () => {
-  const noChatSelected = true;
+
+  const { selectedConversation, setSelectedConversation } = useConversation();
+
+  useEffect(() => {
+    
+    // cleanup function (unmounts)
+    return () => setSelectedConversation(null);
+  }, [setSelectedConversation])
+
+
   return (
     <div className="md:min-w-[450px] flex flex-col  p-4 rounded-lg shadow-lg">
-      {noChatSelected ? (
+      {!selectedConversation ? (
         <NoChatSelected />
       ) : (
         <>
           <div className="flex items-center justify-between mb-2  bg-gray-700 p-3 rounded-md">
             <span className="text-gray-300 text-sm">Conversation with</span>
-            <span className="text-blue-400 font-bold text-lg">John Doe</span>
+              <span className="text-blue-400 font-bold text-lg">{selectedConversation.fullName}</span>
           </div>
           <div className="divider my-0 px-0 h-1" />
           <Messages />
