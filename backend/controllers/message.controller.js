@@ -1,12 +1,13 @@
 import { Conversation } from "../models/conversation.model.js";
 import { Message } from "../models/message.model.js";
+import { getReceiverSocketId } from "../socket/socket.js";
+import  {io} from  "../socket/socket.js"
 
 
 export const sendMessage = async (req, res) => {
     try {
-        
         const { message } = req.body;
-        const { id : recieverId } = req.params;
+        const { id: recieverId } = req.params;
         const senderId = req.user._id;
 
         let conversation = await Conversation.findOne({
@@ -29,14 +30,21 @@ export const sendMessage = async (req, res) => {
             conversation.messages.push(newMessage._id);
         }
 
-        // SOCKET IO FUNCTIONALITY WILL GO HERE
-
-
         // await conversation.save(); 1sec
         // await newMessage.save(); 2sec
 
         // this will run in parallel
         await Promise.all([conversation.save(), newMessage.save()]);
+
+
+        // SOCKET IO FUNCTIONALITY WILL GO HERE
+        const recieverSocketId = getReceiverSocketId(recieverId);
+
+        if (recieverSocketId) {
+            
+            // io.to(<socket_id>).emit() used to send evnts to specific client
+            io.to(recieverSocketId).emit("newMessage" , newMessage)
+        }
 
         res.status(201).json(newMessage);
     } catch (error) {
@@ -47,7 +55,7 @@ export const sendMessage = async (req, res) => {
 
 export const getMessages = async (req, res) => {
     try {
-        
+
         const { id: userToChatId } = req.params;
         const senderId = req.user._id;
 
