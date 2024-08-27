@@ -5,10 +5,10 @@ import { getRandomEmoji } from "../../utils/emoji.js";
 
 const Conversations = () => {
   const { loading, conversations } = useGetConversations();
-  console.log("CONVERSATIONS: ", conversations );
-  
+  // console.log("CONVERSATIONS: ", conversations );
+
   return (
-    <div className="py-2 flex flex-col h-full overflow-auto custom-scrollbar">
+    <div className="py-2 flex flex-col h-full overflow-auto no-scrollbar">
       {conversations.map((conversation, idx) => (
         <Conversation
           key={conversation._id}
@@ -23,44 +23,6 @@ const Conversations = () => {
 };
 
 export default Conversations;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // <============== STARTER CODE SNIPPET ============>
 // const Conversations = () => {
